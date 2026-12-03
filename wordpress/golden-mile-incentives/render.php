@@ -57,7 +57,7 @@ function gmi_render_offers( $atts ) {
 	$inventory = untrailingslashit( gmi_setting( 'inventory_url' ) );
 	$h         = gmi_heading_tag( $atts['heading'] );
 
-	// "November 30, 2026" -> "November 30", so the hero line never drifts from
+	// "January 1, 2027" -> "January 1", so the hero line never drifts from
 	// the offers' own end date: it is read from the first offer, not retyped.
 	$ends_short = '';
 	if ( ! empty( $offers[0]['ends'] ) ) {
@@ -294,11 +294,12 @@ function gmi_legal_text() {
 		. 'approved credit through participating retailers in Canada. Vehicles shown may not be exactly '
 		. 'as illustrated and may include optional equipment at extra cost. Total incentive amounts are '
 		. 'maximums: they vary by model, trim and configuration, and not all customers or vehicles '
-		. 'qualify for every component. Loyalty bonus cash is available to eligible owners only and '
-		. 'requires proof of ownership. Pricing excludes license, registration, insurance and applicable '
-		. 'taxes unless otherwise stated. Manufacturer offers end November 30, 2026 unless otherwise '
-		. 'noted. See dealer for complete details. Jeep, Dodge, Ram, Mopar and FIAT are registered '
-		. 'trademarks of FCA US LLC / Stellantis.'
+		. 'qualify for every component. Loyalty bonus cash and holiday incentives for eligible owners '
+		. 'require a Chrysler, Dodge, Jeep, Ram or FIAT vehicle registered in your name and proof of '
+		. 'ownership. Pricing excludes license, registration, insurance and applicable taxes unless '
+		. 'otherwise stated. Manufacturer offers end January 1, 2027 unless otherwise noted. See dealer '
+		. 'for complete details. Jeep, Dodge, Ram, Mopar and FIAT are registered trademarks of FCA US '
+		. 'LLC / Stellantis.'
 	);
 }
 

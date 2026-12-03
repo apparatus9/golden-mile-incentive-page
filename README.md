@@ -1,7 +1,7 @@
 # Golden Mile — Incentive Page
 
 A single-page offers/incentives landing page for Golden Mile Chrysler Dodge Jeep Ram.
-Nine live offers, each with a "Claim This Offer" button that drops the visitor into one
+Eleven live offers, each with a "Claim This Offer" button that drops the visitor into one
 form with that offer already selected and the eligibility questions for it revealed.
 
 There are **three builds** of the same thing:
@@ -30,7 +30,7 @@ edealer/footer.html                 the dealership block, shared source
 wordpress/build-paste.js            regenerates the two paste blocks
 wordpress/sync-from-edealer.js      keeps the plugin's assets in step
 
-assets/*.webp       the nine creatives, optimized — these are what the pages load
+assets/*.webp       the eleven creatives, optimized — these are what the pages load
 assets/*.png/.jpg   the original exports, kept so the webp can be regenerated
                     (retired 1920x599 banners from the previous offer set are still
                      in assets/ but nothing references them)
@@ -54,11 +54,11 @@ across to the form on the second.
 
 ### If your paths differ
 
-The nine **Claim This Offer** hrefs are hardcoded in `offers.html` as
+The eleven **Claim This Offer** hrefs are hardcoded in `offers.html` as
 `/offers-claim?offer=<key>` — deliberately, so the buttons still work if the script
 fails to load. If eDealer assigns different slugs, update:
 
-1. those nine hrefs in `offers.html`, and
+1. those eleven hrefs in `offers.html`, and
 2. `OFFERS_PATH` at the top of `gm-incentives.js` (used for the "back to offers" links).
 
 ### The claim page is gated
@@ -128,7 +128,7 @@ plugin is better; if all you have is an editor login, paste the blocks.
 
 ### Option A — paste one block, one page
 
-`wordpress/paste/one-page-block.html` is the whole thing: the nine cards,
+`wordpress/paste/one-page-block.html` is the whole thing: the eleven cards,
 and the claim form at the bottom of the same page. Each **Claim This Offer**
 button scrolls down to the form and selects that offer on the way.
 
@@ -145,6 +145,21 @@ Regenerate after any change to the eDealer build:
 ```bash
 node wordpress/build-onepage.js
 ```
+
+The same command also writes **`wordpress-preview.html`** at the repo root: the
+identical block wrapped in a bare HTML page, so it can be opened and looked at.
+**This is the file to open when somebody says "show me the page".** It is the
+only build with the cards and the form together — `index.html` is the two-page
+standalone version and has no form on it at all, which is a very easy way to
+waste ten minutes.
+
+Its creatives are pointed at the repo's own `assets/` by relative path, which is
+the one deliberate difference from the pasted block. The preview and `assets/`
+both sit at the repo root, so that resolves when opened as a local file *and* on
+GitHub Pages. It used to carry the absolute hosted URLs, which made it useless
+before a push: a brand-new creative 404s, and a changed one silently shows last
+month's artwork from the CDN. The pasted block keeps the absolute URLs — it has
+to, it is going into WordPress.
 
 ### Option A2 — paste two blocks, two pages
 
@@ -171,7 +186,7 @@ and on multisite only Super Admins have it. An unstyled page means exactly
 that — use the plugin instead.
 
 The creatives are served from GitHub Pages. To serve them from your own
-Media Library, upload the nine `.webp` files and replace every
+Media Library, upload the eleven `.webp` files and replace every
 `https://apparatus9.github.io/golden-mile-incentive-page/assets` with the
 Media Library URL — one find-and-replace, they all share the prefix.
 
@@ -278,7 +293,7 @@ outrank `.entry-content a` without `!important`.
 `index.html`, the `edealer/` pair and `wordpress/.../offers.php` each hold the offer
 content separately. A change to one does not reach the others. When offers change,
 update all three, or retire the builds you are not using. The duplicated parts are the
-nine offer blocks, the `OFFERS` object and the legal footer.
+eleven offer blocks, the `OFFERS` object and the legal footer.
 
 The WordPress build is the only one where the offers are data rather than markup, so if
 you are picking one to keep, keep that one.
@@ -373,7 +388,7 @@ exactly the visitors the page exists for. Instead:
 Rows are plain English, and empty fields are dropped so the mail stays short:
 
 > **Offer** Double Loyalty — up to $3,000 Savings
-> **Offer ends** November 30, 2026
+> **Offer ends** January 1, 2027
 > **Name** / **Email** / **Phone** / **Preferred contact**
 > **Vehicle of interest** / **Purchase timeline** / **Trade-in** / **Buying method**
 > **Comments** / **Consent to contact** / **Submitted** (Toronto time) / **Page**
@@ -404,8 +419,10 @@ there to match whatever the new service expects.
 blasts and paid ads pointed at one incentive:
 
 ```
-/?offer=durango        /?offer=compass   /?offer=wrangler
-/?offer=grand-cherokee  /?offer=cherokee
+/?offer=durango            /?offer=compass        /?offer=wrangler
+/?offer=grand-cherokee     /?offer=cherokee       /?offer=ram-1500
+/?offer=ram-black-express  /?offer=ram-hd         /?offer=pacifica
+/?offer=grand-caravan      /?offer=fiat-500e
 ```
 
 On WordPress the same keys hang off the claim page's own permalink, for
@@ -419,24 +436,34 @@ example `/claim-your-offer/?offer=durango`. The script also accepts
 
 ### Where the current offers came from
 
-The nine live offers are the **November 2026 Black Friday Sales Event**, taken from the
-Stellantis Canada dealer advertising pack on Box ("2026 November Dealer Advertising
-Assets"). Two parts of that pack matter:
+The eleven live offers are the **December 2026 Drive It Home Holiday Event**, taken from
+the Stellantis Canada dealer advertising pack on Box ("2026 December Dealer Advertising
+Assets") and the separate banner drop that ships beside it:
 
-| Folder | What to take from it |
+| Source | What to take from it |
 |---|---|
-| `Digital Ads/English/Social Statics/` | the `1080x1080_ViewOffers` square per model — this is the card creative, and it states the offer |
-| `Dealer Event POS/November 2026 English/` | `Nov_Poster_*` / `Nov_Polesign_*` PDFs — these carry **OFFER ENDS NOVEMBER 30** and the same figures as live text, so the date and the numbers can be read rather than guessed |
+| `Digital Ads/English/Social Statics/` | the **1080x1080 square per model** — this is the card creative. Ten of the eleven are here; the English FIAT 1x1 is misfiled under `Digital Ads/French/Fiat Lease/` |
+| `Drive_It_Home_Holiday_Event_Separate_1920x599.zip` | the 1920x599 banner per model, `.jpg` and `.png`, numbered `01`–`11`. **Not used for the cards** — see below — but its right-hand panel states every offer, so it is the second reading of every figure |
+| `Digital Ads/English/Autotrader/` | the 1920x200 cut of the same offer — a third reading |
 
-Read the figures off the artwork, not off the filenames: nothing in the pack encodes an
-amount in a filename, and `Black Friday Offer Lockups/` is **empty placeholder frames**
-(`_OFFER_` is the slot a dealer drops its own copy into, `B`/`W`/`BR`/`WR` are
-colourways) — there are no figures in it at all.
+Read the figures off the artwork, not off the filenames. The December banner filenames
+*do* encode amounts (`..._Cummins_No_Charge_11000_Plus_Up_To_3500_...`), which the
+November pack's did not, but they were renamed downstream rather than shipped that way:
+every figure on the page was read off the banner and then checked against the Autotrader
+cut, and the two agree on all eleven.
 
-Next month, expect the same shape: a new dated folder, a `Social Statics` square per
-model, and POS PDFs that state the end date. Convert the squares to `.webp` at quality
-78 (`sharp`, ~85–135 KB each at 1080px) and keep the source alongside, the way
-`assets/` already does.
+**Two things changed shape from November.** The pack's `December Offer POS/2026 December
+English/` folder is **empty**, so there is no poster or pole sign stating the end date —
+see *Dates*. And the squares and the banners are not the same creative system: the
+squares are a daylight snow treatment, the banners are a dark night treatment with a
+VIEW OFFERS lockup baked in. They also word two offers slightly differently — the Ram HD
+square says `$3,500 ... ON MOST PICKUP MODELS` where the banner says `UP TO $3,500`, and
+the Black Express square adds `LIMITED INVENTORY` where the banner does not. The page
+takes the **cautious reading of each**: "up to $3,500", scoped to most pickup models,
+and the limited-inventory qualifier carried as a chip.
+
+Next month, expect the pack shape to drift again. Convert whatever creative you pick to
+`.webp` and keep the source alongside, the way `assets/` already does.
 
 ### The card
 
@@ -447,7 +474,7 @@ on the left and the copy on the right. Its parts, in order:
 |---|---|
 | `h2` | **the figure, and only the figure** — `Up to $10,000`, `0% for 84 months`. This is the card's display type (up to 56px) and the thing the eye lands on. Keep it under about 24 characters so it stays on one line. |
 | `.gm-offer-sub` | one line saying what the figure buys: *In total incentives on every 2026 Dodge Durango*. |
-| `.gm-facts` | two or three qualifiers, rendered as chips with an accent left edge. **They must carry what the headline does not** — scope, eligibility, conditions. A chip that restates the figure is wasted: if the `h2` says *0% for 84 Months + $4,500*, chips reading "0% financing" and "Up to 84 months" tell the visitor nothing. "4-Door Rubicon 2.0L only", "Limited inventory" and "On approved credit" do. |
+| `.gm-facts` | two or three qualifiers, rendered as chips with an accent left edge. **They must carry what the headline does not** — scope, eligibility, conditions. A chip that restates the figure is wasted: if the `h2` says *0% for 84 Months + $3,500*, chips reading "0% financing" and "Up to 84 months" tell the visitor nothing. "4-Door Rubicon 2.0L only", "$3,500 for eligible owners" and "On approved credit" do. |
 | `<details>` | the fine print. |
 | `.gm-offer-cta` | claim button, inventory link, end date. |
 
@@ -500,34 +527,50 @@ appear for both offers that carry loyalty bonus cash.
 ### Swapping a banner
 
 The page loads **`.webp`, not `.png`** — dropping in a new `.png` alone changes nothing.
-The current set is **1080x1080 square** social creatives, not the 1920x599 strips the
-previous set used — the card is a two-column layout (creative left, copy right) that
-stacks below 1040px. Regenerate after any swap (same settings the current set was built
-with: width 1080, quality 82):
+The current set is **1080x1080 squares**, the same shape November used, in the
+side-column card: creative left, copy right. Regenerate after any swap (same settings
+the current set was built with: width 1080, quality 82):
 
 ```bash
 node -e "require('sharp')('assets/offer-NAME.png').resize({width:1080,withoutEnlargement:true}).webp({quality:82}).toFile('assets/offer-NAME.webp')"
 ```
 
-This took the original five creatives from 6.5 MB to 519 KB (the November set of nine runs about 890 KB). Keep the `width`/`height`
-attributes on each `<img>` in step with the source so the page does not shift as the
-images load — the Durango export is 1080x1045, the other three squares are 1080x1080,
-and the two banners are 1024x320.
+The December set of eleven runs about 1.6 MB. Keep the `width`/`height` attributes on
+each `<img>` in step with the export so the page does not shift as the images load —
+ten are 1080x1080 and **the Durango export is 1080x1045**, the same quirk it had in
+November.
+
+One source file per slug, and nothing else: `offer-durango.jpg` (the pack ships that one
+as a JPEG) plus ten `.png`. If you swap creatives, delete the old source rather than
+leaving it beside the new one — a stale `offer-NAME.png` from last month's set is how
+somebody regenerates the wrong artwork.
 
 ### Square creatives and banner creatives
 
-As of the November 2026 set, **all nine creatives are 1080px squares** (the Durango
-export is 1080x1045) and every card uses the standard side-column layout. The
-`gm-offer-wide` / `gmi-offer-wide` modifier is still in the CSS and in the plugin
-but nothing uses it right now.
+As of the December 2026 set, **all eleven creatives are 1080x1080 squares** and every
+card uses the side-column layout. The `gm-offer-wide` / `gmi-offer-wide` modifier
+(`'wide' => true` in the plugin) is still in the CSS and the plugin, but nothing uses it.
 
-It was needed for the October set, where two offers — the Wrangler loyalty bonus and
-the Ram 3500 Cummins — were supplied as 1024x320 banners instead. Those cards carried
-`gm-offer-wide`, which runs the picture the full width of the card with the copy
-underneath. The alternative was a square crop, which throws the price lockup away and
-then upscales what is left 3.4x. In the plugin the modifier comes from `'wide' => true` on the
-offer. If a square version of either creative turns up, drop the flag and the card
-goes back to the side-column layout with no other change.
+This is the third month and the third answer, so the reasoning is worth keeping. A
+1920x599 banner is 3.2:1. Dropped into the side column it is about 400px wide and 125px
+tall, and the offer lockup in its right third stops being readable — so a banner has to
+run the full card width instead. But a full-width banner is 419px tall, and eleven of
+them made the page about 8,600px: the December set was built that way first and the
+dealership asked for the cards back on the left. **Squares take the side column, banners
+take the full width, and the modifier is how you say which.** October had two banners
+among seven squares and set the flag on those two; November was all squares and set it
+nowhere; December was briefly all banners, and is now all squares.
+
+The banners are still in the pack if a future month needs them. Going back is: set
+`'wide' => true` (or add the class in the flat builds), point the `<img>`s at the banner
+exports, and set the dimensions to 1440x449.
+
+**The cards run on the full 1440 wrap**, with the creative in a 400px left column and the
+copy beside it, and `--gm-gut` back at 37.5px. The card was briefly capped at 920px and
+the gutter tightened to 28px — that existed only to stop the full-width banners being
+419px tall, and both came back out with the banners. Below 1040px the creative goes
+full-width above the copy, capped at 460px, which is the layout's own responsive step
+and not the `wide` modifier.
 
 ## Motion
 
@@ -560,16 +603,18 @@ the only thing that says what *kind* of offer it is, and the chips carry the
 terms without the visitor opening anything. Do not strip them again.
 
 `--accent` colours the eyebrow, the left edge of each chip, and the + on
-OFFER DETAILS. **With the November 2026 Black Friday set, no card overrides it**
+OFFER DETAILS. **With the December 2026 Drive It Home set, no card overrides it**
 — every card inherits the brand red from `.gm-offer`, and the inline
-`style="--accent:…;--accent-ink:…"` attributes are gone.
+`style="--accent:…;--accent-ink:…"` attributes are gone again.
 
 That is a consequence of the artwork, not a reversal of the earlier decision. The
 October creatives were each shot in the vehicle's own colour, so keying the accent to
-the vehicle made the card and the poster read as one object. The Black Friday
-creatives are a single system — black panel, red BLACK FRIDAY lockup, same type —
-across all nine, so nine different accents would fight the artwork instead of
-matching it.
+the vehicle made the card and the poster read as one object. The December banners are a
+single system — same DRIVE IT HOME lockup, same light offer panel, same red divider and
+red VIEW OFFERS button across all eleven — so eleven different accents would fight the
+artwork instead of matching it. (The November set carried per-card accents for a while
+despite this section saying otherwise; they are gone now, and the `--accent` mechanism
+is the only thing that remains.)
 
 If a future set goes back to per-vehicle artwork, the mechanism is still there: set
 `--accent` and `--accent-ink` inline on the `<article>`, keep the eyebrow above
@@ -580,7 +625,7 @@ is why the October Compass and Wrangler cards set `--accent-ink` to near-black.
 
 ## Dates
 
-All nine offers carry the same end date, currently **November 30, 2026**. It appears
+All eleven offers carry the same end date, currently **January 1, 2027**. It appears
 in four kinds of place:
 
 | Where | What |
@@ -588,23 +633,33 @@ in four kinds of place:
 | each card | the `.gm-expiry` / `.gmi-expiry` line |
 | the `OFFERS` map | `ends:`, which the claim form and the lead email read back |
 | the fine print | "until …" inside each offer's own paragraph, and the legal footer |
-| the countdown | `EVENT_ENDS` (`2026-11-30T23:59:59-05:00`), which hides itself once passed |
+| the countdown | `EVENT_ENDS` (`2027-01-01T23:59:59-05:00`), which hides itself once passed |
 
-Note the offset: `-05:00`, not `-04:00`. Daylight time ends on 1 November 2026, so a
-date later in that month is EST. Getting this wrong shifts the countdown by an hour,
-which only shows on the final day.
+Note the offset: `-05:00`, not `-04:00`. January is EST. Getting this wrong shifts the
+countdown by an hour, which only shows on the final day.
 
-Change them all at once rather than by hand — there are 61 of them across twelve
-files. In the plugin, the date lives in `offers.php` and the `event_ends` setting
-only, so those two are the whole job there.
+Change them all at once rather than by hand. In the plugin, the date lives in
+`offers.php` and the `event_ends` setting only, so those two are the whole job there.
 
-> **This date is now sourced.** It was an assumption under the October creatives, which
-> stated no end date. The November 2026 set states it directly: every Dealer Event POS
-> poster and pole sign in the November pack carries **OFFER ENDS NOVEMBER 30** in the
-> artwork, and the figures on the page were taken from that same pack. The date and the
-> headline figures no longer need confirming; the fine print still does — see below.
+> **⚠ This date is NOT sourced from the pack, unlike November's.** The December pack's
+> `December Offer POS/2026 December English/` folder is **empty** — no poster, no pole
+> sign — and none of the banners, Autotrader cuts, Social Statics squares or the web tile
+> state an end date anywhere. The poster in `December Dealer Kit Assets/Poster/English/`
+> is outlined type, so there is no text to extract from it either.
+>
+> **January 1, 2027 is the dealership's own call**, made on 2 December 2026. For what it
+> is worth, Jeep.ca, the Chrysler event page and third-party listings all put the event's
+> last day at **January 4, 2027**, three days later — so the page is conservative, which
+> is the safe direction to be wrong in, but it is still not the manufacturer's date.
+> Confirm against the program sheet before this goes public, and if the real date is
+> January 4 the change is one run of the update script.
 
 ## Local preview
+
+Opening `wordpress-preview.html` straight off disk is usually enough, and is the
+fastest way to see the real page — the block's creatives, CSS and JS are all
+inline or relative. A server is only needed for the two-page standalone pair
+(`index.html` → `claim.html`), where the form POSTs.
 
 ```bash
 node -e "const h=require('http'),f=require('fs'),p=require('path'),t={'.html':'text/html','.webp':'image/webp','.png':'image/png'};h.createServer((q,s)=>{const r=q.url==='/'?'/index.html':q.url.split('?')[0];f.readFile('.'+r,(e,b)=>e?s.writeHead(404).end():(s.writeHead(200,{'Content-Type':t[p.extname(r)]||'text/plain'}),s.end(b)))}).listen(8777,()=>console.log('http://127.0.0.1:8777'))"
@@ -612,16 +667,29 @@ node -e "const h=require('http'),f=require('fs'),p=require('path'),t={'.html':'t
 
 ## Not done yet
 
-- **Every fine-print paragraph is still unverified.** The nine headline figures, the
-  model and trim scopes, and the November 30 date all come straight off the November
-  2026 creatives and are sound. The `<details>` paragraphs underneath them are not:
-  they were written from what each creative states plus the standard Stellantis
-  boilerplate. No payment examples, rates or amounts were invented — every number in
-  the fine print also appears on its creative — but this is not the manufacturer's own
-  legal copy. **Replace all nine from the program sheet before this goes public.**
-- **No loyalty ownership cutoff is stated anywhere.** The two loyalty offers
-  (`ram-1500`, `ram-hd`) say "eligible owners" and nothing more, because that is all
-  the creatives say. The October Wrangler loyalty banner gave one — registered on or
+- **Every fine-print paragraph is still unverified.** The eleven headline figures and the
+  model and trim scopes come straight off the December 2026 banners, cross-checked
+  against the Autotrader cuts, and are sound. The end date is **not** sourced at all —
+  see *Dates*. The `<details>` paragraphs are not sourced either: they were written from
+  what each creative states plus the standard Stellantis boilerplate. No payment
+  examples, rates or amounts were invented — every number in the fine print also appears
+  on its creative — but this is not the manufacturer's own legal copy. **Replace all
+  eleven from the program sheet before this goes public.**
+- **The FIAT 500e lease fine print is the thinnest of the eleven.** The banner states
+  `$49 WEEKLY / 48 MONTHS` and `CASH PURCHASE FROM $25,457 INCLUDING $2,000 HOLIDAY
+  INCENTIVES` and nothing else — no down payment, no security deposit, no kilometre
+  allowance, no excess-kilometre rate. The paragraph says those things *may* apply
+  rather than stating figures, because the figures are not in the pack. A lease advert
+  normally has to state them. Get them from the program sheet.
+- **Check the dealership actually stocks the FIAT 500e.** It is new to the page this
+  month, it is the only non-CDJR offer, and `/new/Fiat/500e` has never been clicked.
+  FIAT already appears in the legal footer, so the brand is presumably in scope — but
+  confirm before the card goes live, and drop the `fiat-500e` entry if not.
+- **No loyalty ownership cutoff is stated anywhere.** The four owner-gated offers
+  (`wrangler`, `grand-cherokee`, `ram-1500`, `ram-hd`) say "eligible owners" and nothing
+  more, because that is all the creatives say. Note this grew from two in November:
+  the December Wrangler and Grand Cherokee banners both read ELIGIBLE OWNERS, so both
+  now reveal the ownership questions on the form. The October Wrangler loyalty banner gave one — registered on or
   before **November 3, 2026** — but that program is not in the November set, so the
   date was not carried over rather than being assumed to still apply. Get the real
   cutoff from the program sheet and put it in both fine-print paragraphs and the
@@ -631,10 +699,12 @@ node -e "const h=require('http'),f=require('fs'),p=require('path'),t={'.html':'t
   resolved against the live eDealer site. Check each returns a real listing page
   before launch — the Ram HD card points at `/new/Ram/2500`, but the offer covers
   2500 and 3500, so that slug may need to be a search across both.
-- **The Grand Caravan card is a price, not an incentive.** "Starting at $50,995" is
-  what the November creative advertises, so it is on the page, but it is the only
-  card whose figure is an MSRP rather than a discount or a rate. If the page should
-  carry incentives only, drop that card — it is self-contained, like any other.
+- **Two cards are a price, not an incentive.** "Starting at $51,995" (Grand Caravan,
+  up $1,000 from November) and "Starting at $56,995 + $2,000" (Ram 1500 Black Express,
+  new this month) are what those creatives advertise, so they are on the page, but
+  they are the only cards whose headline figure is an MSRP rather than a discount or a
+  rate. If the page should carry incentives only, drop them — each card is
+  self-contained, like any other.
 - **Lead delivery is now the site's own job, but it has never run inside
   WordPress.** No PHP runtime exists on the build machine, so `lead.php` has been
   syntax-checked and its client side exercised in a browser against a stubbed
@@ -651,19 +721,19 @@ node -e "const h=require('http'),f=require('fs'),p=require('path'),t={'.html':'t
   See "Route 2" above. They have no server, so there is nothing better available
   to them short of a hosted function.
 - ~~The paste blocks point at GitHub Pages for images~~ — **done.** `main` now
-  carries the creatives and Pages serves all nine (verified 200, and verified
+  carries the creatives and Pages serves all eleven (verified 200, and verified
   loading in a browser from the real URLs). The blocks work as pasted, with no
   upload step. Moving them to the Media Library is still the more robust
-  option, since it drops the GitHub dependency: upload the nine `.webp` and
+  option, since it drops the GitHub dependency: upload the eleven `.webp` and
   find-and-replace the shared prefix, as "WordPress" above describes.
 - **The WordPress plugin has not been run inside WordPress.** There is no PHP on
   the machine it was written on, so it was verified by parsing rather than by
   executing. Activate it on staging first — see "What was not tested" above.
-- **The November 30 end date is an assumption.** The creatives state no end date;
-  the previous set's November 2 had already passed. Confirm the real program dates
-  and change them as "Dates" above describes.
+- **The January 1, 2027 end date is the dealership's call, not the pack's.** The
+  December pack ships no POS and states no date anywhere. The brand sites say January 4.
+  Confirm the real program dates and change them as "Dates" above describes.
 - The eDealer page paths (`/offers`, `/offers-claim`) are assumed — confirm the real
-  slugs and update the nine card hrefs plus `OFFERS_PATH`.
+  slugs and update the eleven card hrefs plus `OFFERS_PATH`.
 - Set the claim page to **noindex** in eDealer and keep it out of the nav.
 - The inventory buttons point at `goldenmilechrysler.ca` model URLs that were assumed,
   not verified. Check each one resolves before launch — `/new/Dodge/Durango`,
@@ -690,7 +760,7 @@ served by GitHub Pages from `main`. Paste that block once and a push is enough
 for anything in the CSS or the script.
 
 **What still needs a paste.** The markup is deliberately left in the block:
-the nine cards and the form are in the page source, so they are there for
+the eleven cards and the form are in the page source, so they are there for
 search engines and still there if Pages is unreachable. That means changing
 the offers themselves — next month's set — is a markup change and does need a
 fresh paste. Styling, copy inside the script, the lead mailbox and the

@@ -31,6 +31,7 @@ const IMAGES = [
   'offer-grand-cherokee.webp',
   'offer-cherokee-hybrid.webp',
   'offer-ram-1500.webp',
+  'offer-ram-black-express.webp',
   'offer-ram-hd.webp',
   'offer-pacifica.webp',
   'offer-grand-caravan.webp',

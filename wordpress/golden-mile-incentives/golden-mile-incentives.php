@@ -76,7 +76,7 @@ function gmi_settings() {
 
 				// When the event ends. Drives the hero countdown, which hides
 				// itself once the date has passed. ISO 8601 with offset.
-				'event_ends'    => '2026-11-30T23:59:59-05:00',
+				'event_ends'    => '2027-01-01T23:59:59-05:00',
 
 				// Keep the claim page out of search results.
 				'claim_noindex' => true,
@@ -292,8 +292,8 @@ function gmi_shortcode_offers( $atts ) {
 	$atts = shortcode_atts(
 		array(
 			'title' => 'Current Offers &amp; Incentives',
-			'kicker' => 'Black Friday Sales Event',
-			'lede'  => 'Factory rates, total incentives, loyalty bonus cash and a no-charge Cummins on 2026 Jeep, Dodge, Ram and Chrysler models. Pick the one that fits and we&rsquo;ll confirm your eligibility and lock it in.',
+			'kicker' => 'Drive It Home Holiday Event',
+			'lede'  => 'Factory rates, total incentives, holiday bonus cash and a no-charge Cummins on 2026 and 2027 Jeep, Dodge, Ram, Chrysler and FIAT models. Pick the one that fits and we&rsquo;ll confirm your eligibility and lock it in.',
 			// h1 on a page whose theme already prints the page title would be
 			// a second h1; set heading="h2" there.
 			'heading' => 'h1',

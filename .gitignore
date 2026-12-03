@@ -4,3 +4,9 @@ Thumbs.db
 
 # design-skill working output (screenshots, reports)
 .taste-skill/
+
+.vercel
+.env*
+
+# Local Netlify folder
+.netlify

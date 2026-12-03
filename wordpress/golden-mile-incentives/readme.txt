@@ -63,7 +63,7 @@ Everything is set with one filter. Put this in your child theme's
         $s['privacy_url']   = home_url( '/privacy-policy/' );
         $s['lead_to']       = 'ejay@goldenmilechrysler.ca';
         $s['lead_cc']       = 'mitch@goldenmilechrysler.ca';
-        $s['event_ends']    = '2026-11-30T23:59:59-05:00';
+        $s['event_ends']    = '2027-01-01T23:59:59-05:00';
         return $s;
     } );
 
@@ -72,7 +72,7 @@ date has passed. Set it to an empty string to switch the countdown off.
 
 Shortcode attributes override the heading and intro per page:
 
-    [gm_offers heading="h2" title="November Offers" lede="…"]
+    [gm_offers heading="h2" title="December Offers" lede="…"]
 
 Use `heading="h2"` when the theme already prints the page title as an `h1`,
 so the page does not end up with two.

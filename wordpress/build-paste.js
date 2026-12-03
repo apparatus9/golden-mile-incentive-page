@@ -76,7 +76,7 @@ function buildScript() {
      If the plugin is not installed the path 404s and the script falls
      back to FormSubmit, so leads keep arriving either way. */
   var LEAD_URL = '/wp-json/gmi/v1/lead';
-  var EVENT_ENDS = '2026-11-30T23:59:59-05:00';
+  var EVENT_ENDS = '2027-01-01T23:59:59-05:00';
 
   var OFFERS = ${JSON.stringify(offerMap(), null, 4).replace(/\n/g, '\n  ')};
 

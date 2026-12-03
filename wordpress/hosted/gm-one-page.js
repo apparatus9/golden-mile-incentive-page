@@ -78,43 +78,47 @@
      If the plugin is not installed the path 404s and the script falls
      back to FormSubmit, so leads keep arriving either way. */
   var LEAD_URL = '/wp-json/gmi/v1/lead';
-  var EVENT_ENDS = '2026-11-30T23:59:59-05:00';
+  var EVENT_ENDS = '2027-01-01T23:59:59-05:00';
   var OFFERS = {
       "durango": {
           "name": "Up to $10,000 in Total Incentives — 2026 Dodge Durango",
-          "ends": "Offer ends November 30, 2026"
+          "ends": "Offer ends January 1, 2027"
       },
       "compass": {
           "name": "Up to $7,500 in Total Incentives — 2026 Jeep Compass",
-          "ends": "Offer ends November 30, 2026"
+          "ends": "Offer ends January 1, 2027"
       },
       "wrangler": {
-          "name": "0% Financing for 84 Months + $4,500 in Black Friday Incentives — 2026 Jeep Wrangler 4-Door Rubicon 2.0L",
-          "ends": "Offer ends November 30, 2026"
+          "name": "0% Financing for 84 Months + $3,500 in Holiday Incentives for Eligible Owners — 2026 Jeep Wrangler 4-Door Rubicon 2.0L",
+          "ends": "Offer ends January 1, 2027"
       },
       "grand-cherokee": {
-          "name": "0% Financing for up to 72 Months + $4,500 in Black Friday Incentives — 2026 Jeep Grand Cherokee Summit 4x4",
-          "ends": "Offer ends November 30, 2026"
+          "name": "Up to $9,000 in Holiday Incentives for Eligible Owners — 2026 Jeep Grand Cherokee 3-Row",
+          "ends": "Offer ends January 1, 2027"
       },
       "cherokee": {
           "name": "1.99% Lease for up to 24 Months — All-New 2026 Jeep Cherokee Hybrid",
-          "ends": "Offer ends November 30, 2026"
+          "ends": "Offer ends January 1, 2027"
       },
       "ram-1500": {
-          "name": "0% Financing for 84 Months + Up to $5,000 Loyalty Bonus Cash — 2026 Ram 1500 Big Horn & RHO Crew Cab 4x4",
-          "ends": "Offer ends November 30, 2026"
+          "name": "0% Financing for 84 Months + Up to $5,000 Loyalty Bonus Cash — 2026 Ram 1500 Big Horn & RHO",
+          "ends": "Offer ends January 1, 2027"
+      },
+      "ram-black-express": {
+          "name": "Starting at $56,995 + $2,000 Holiday Bonus Cash — 2026 Ram 1500 Black Express Quad Cab 4x4",
+          "ends": "Offer ends January 1, 2027"
       },
       "ram-hd": {
-          "name": "No-Charge Cummins Turbo Diesel ($11,000 Total Value) + $1,500 Loyalty Bonus Cash — 2026 Ram Heavy Duty Pickup",
-          "ends": "Offer ends November 30, 2026"
+          "name": "No-Charge Cummins Turbo Diesel ($11,000 Total Value) + Up to $3,500 in Holiday Incentives — 2026 Ram Heavy Duty Pickup",
+          "ends": "Offer ends January 1, 2027"
       },
       "pacifica": {
           "name": "0% Financing for 36 Months or Lease from 3.99% — 2027 Chrysler Pacifica",
-          "ends": "Offer ends November 30, 2026"
+          "ends": "Offer ends January 1, 2027"
       },
       "grand-caravan": {
-          "name": "Starting at $50,995 — 2027 Chrysler Grand Caravan",
-          "ends": "Offer ends November 30, 2026"
+          "name": "Starting at $51,995 — 2027 Chrysler Grand Caravan",
+          "ends": "Offer ends January 1, 2027"
       }
   };
   /* ---------- countdown ---------- */
@@ -124,7 +128,7 @@
     if (daysLeft > 0) {
       countdown.innerHTML = '<span class="gmi-count-n">' + daysLeft + '</span>' +
         '<span class="gmi-count-l">' + (daysLeft === 1 ? 'day' : 'days') +
-        ' left in the Black Friday Sales Event</span>';
+        ' left in the Drive It Home Holiday Event</span>';
     }
   }
   /* ---------- the form ---------- */
