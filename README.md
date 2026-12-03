@@ -694,17 +694,23 @@ node -e "const h=require('http'),f=require('fs'),p=require('path'),t={'.html':'t
   date was not carried over rather than being assumed to still apply. Get the real
   cutoff from the program sheet and put it in both fine-print paragraphs and the
   form's conditional note.
-- **Two inventory slugs are new and unverified**: `/new/Ram/1500`, `/new/Ram/2500`,
-  `/new/Chrysler/Pacifica` and `/new/Chrysler/Grand-Caravan` have never been
-  resolved against the live eDealer site. Check each returns a real listing page
-  before launch — the Ram HD card points at `/new/Ram/2500`, but the offer covers
-  2500 and 3500, so that slug may need to be a search across both.
-- **Two cards are a price, not an incentive.** "Starting at $51,995" (Grand Caravan,
-  up $1,000 from November) and "Starting at $56,995 + $2,000" (Ram 1500 Black Express,
-  new this month) are what those creatives advertise, so they are on the page, but
-  they are the only cards whose headline figure is an MSRP rather than a discount or a
-  rate. If the page should carry incentives only, drop them — each card is
-  self-contained, like any other.
+- **The inventory buttons use the site's real listing pages**, taken from
+  `inventory-listing-sitemap.xml` on November 17, 2026 (the old `/new/Make/Model`
+  paths never existed). Each card links to the model-year listing its offer
+  names, with two exceptions that follow what is actually in stock:
+  the **Ram HD** card goes to the new Ram 2500 listing, which held only 2027
+  trucks and no 3500s that day, though the offer is for 2026; and the
+  **Grand Caravan** card goes to the 2026 listing, because the card names the
+  2027 and none were in stock. Re-check both when stock changes. The pages sit
+  behind a Cloudflare check, so they were confirmed from the sitemap, not by
+  loading them. The **Ram 1500 Black Express** card reuses the Ram 1500 listing,
+  because that trim has no listing of its own.
+- **Two cards are a price, not an incentive.** "Starting at $51,995" (Grand
+  Caravan, up $1,000 from November) and "Starting at $56,995 + $2,000" (Ram 1500
+  Black Express, new this month) are what those creatives advertise, so they are
+  on the page, but they are the only cards whose headline figure is an MSRP
+  rather than a discount or a rate. If the page should carry incentives only,
+  drop them — each card is self-contained, like any other.
 - **Lead delivery is now the site's own job, but it has never run inside
   WordPress.** No PHP runtime exists on the build machine, so `lead.php` has been
   syntax-checked and its client side exercised in a browser against a stubbed
@@ -735,9 +741,6 @@ node -e "const h=require('http'),f=require('fs'),p=require('path'),t={'.html':'t
 - The eDealer page paths (`/offers`, `/offers-claim`) are assumed — confirm the real
   slugs and update the eleven card hrefs plus `OFFERS_PATH`.
 - Set the claim page to **noindex** in eDealer and keep it out of the nav.
-- The inventory buttons point at `goldenmilechrysler.ca` model URLs that were assumed,
-  not verified. Check each one resolves before launch — `/new/Dodge/Durango`,
-  `/new/Jeep/Compass` and `/new/Jeep/Grand-Cherokee` are new and entirely unverified.
 - The consent checkbox links to `/privacy-policy` — confirm that is the real path.
 
 ## Pasting once: the hosted block
@@ -772,19 +775,42 @@ avoid. Both are built every time, so switching back is one paste.
 
 ## Sending leads through Resend
 
-**The pasted block has to deliver through WordPress first.** On its own it
-posts straight from the browser to FormSubmit, which never touches wp_mail()
-and so never touches Resend. The WordPress builds now set:
+**The pasted blocks deliver through a Vercel function.** The WordPress builds
+set:
 
 ```js
-var LEAD_URL = '/wp-json/gmi/v1/lead';
+var LEAD_URL = 'https://goldenmile-incentives.vercel.app/api/lead';
 ```
 
-which is the plugin's own REST route, relative so it resolves against whatever
-site the block is pasted into. With the plugin installed the lead is recorded
-under **Offer Leads** and then sent with wp_mail(), which is the only path
-Resend can carry. Without the plugin that path 404s and the script falls back
-to FormSubmit, so leads keep arriving while the plugin is still being set up.
+That is `vercel/api/lead.js`, deployed as the Vercel project
+`goldenmile-incentives` — the same arrangement as the fleet and financing
+pages. It takes the form's JSON and sends the lead with Resend, as a styled
+HTML card with a plain text copy. Nothing has to be installed on the
+WordPress site, and the Resend key lives only in that Vercel project.
+
+| Variable | Set? | What it does |
+|---|---|---|
+| `RESEND_API_KEY` | yes, required | The Resend key. Never in this repo or a paste block. |
+| `LEAD_CC` | yes | Copies, comma separated. Currently mitch@ and nav@. |
+| `LEAD_TO` | no | Defaults to ejay@goldenmilechrysler.ca. |
+| `LEAD_FROM` | no | Defaults to `Golden Mile Chrysler <offers@goldenmiledeals.ca>`. Must be on a domain verified in Resend. |
+| `ALLOWED_ORIGINS` | no | Defaults to goldenmilechrysler.ca (with and without www) and the GitHub Pages preview. |
+
+Deploy after any change to the function, or to a variable — a variable only
+takes effect on the next deploy:
+
+```bash
+npx vercel deploy --prod --cwd vercel
+```
+
+The function stores nothing. If Resend refuses or cannot be reached it
+answers with an error and the page falls back to FormSubmit, so a lead is
+never shown as sent when nobody received it. A preview opened from a local
+file is not an allowed origin, so it falls back to FormSubmit too.
+
+With the plugin installed and rendering the page, `window.GMI_LEAD.url` still
+wins and the lead goes through the site instead; everything below is about
+that plugin route, which the pasted blocks no longer need.
 
 
 The paste blocks send from the browser to FormSubmit, which needs no key. The

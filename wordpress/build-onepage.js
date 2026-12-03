@@ -206,14 +206,15 @@ ${motion}
   var PHONE_HREF = '+16472885337';
   var MAIL_ENDPOINT = 'https://formsubmit.co/ajax/' + LEAD_TO;
 
-  /* Deliver through the site itself, which is what puts the lead in
-     Offer Leads and sends it with wp_mail() - and therefore through
-     whatever SMTP provider WordPress is configured with. Relative on
-     purpose: it resolves against the site this block is pasted into.
-     If the plugin is not installed the path 404s and the script falls
-     back to FormSubmit, so leads keep arriving either way. */
-  var LEAD_URL = '/wp-json/gmi/v1/lead';
-  var EVENT_ENDS = '2027-01-01T23:59:59-05:00';
+  /* Deliver through the Vercel function in vercel/api/lead.js, which
+     sends the lead with Resend. The Resend key lives in that Vercel
+     project and nowhere else, so nothing has to be installed on the
+     site this block is pasted into. If the function refuses or cannot
+     be reached the script falls back to FormSubmit, so leads keep
+     arriving either way. (With the plugin active, window.GMI_LEAD.url
+     still wins and the lead goes through the site instead.) */
+  var LEAD_URL = 'https://goldenmile-incentives.vercel.app/api/lead';
+  var EVENT_ENDS = '2026-11-30T23:59:59-05:00';
 
   var OFFERS = ${JSON.stringify(offers, null, 4).replace(/\n/g, '\n  ')};
 
@@ -224,7 +225,7 @@ ${motion}
     if (daysLeft > 0) {
       countdown.innerHTML = '<span class="gmi-count-n">' + daysLeft + '</span>' +
         '<span class="gmi-count-l">' + (daysLeft === 1 ? 'day' : 'days') +
-        ' left in the Drive It Home Holiday Event</span>';
+        ' left in the Black Friday Sales Event</span>';
     }
   }
 
@@ -392,20 +393,12 @@ const hosted = makeHosted(finalOut, 'one-page', hostedDir);
 fs.writeFileSync(path.join(ROOT, 'wordpress', 'paste', 'one-page-block-hosted.html'), hosted);
 console.log('  one-page-block-hosted.html  ' + Math.round(hosted.length/1024) + ' KB  (links gm-one-page.css/.js)');
 
-/* A viewable copy of the same block, as a whole HTML page. This is the
-   reference: if the live WordPress page does not look like this, the
-   difference is on the WordPress side - a stale cache, a partial paste, or a
-   theme rule - and not in the block. Nothing here styles the block; the
-   wrapper only supplies a page for it to sit in.
-
-   One deliberate difference from the paste block: the creatives are pointed
-   at the repo's own assets/ by relative path. The preview and assets/ both
-   sit at the repo root, so that resolves on GitHub Pages AND on a local file
-   open - which is the point. With the absolute hosted URLs the preview was
-   useless before a push: a brand-new creative 404s, and a changed one shows
-   last month's artwork from the CDN. The paste block keeps the absolute
-   URLs; it has to, it goes into WordPress. */
-const previewBody = out.split(IMG_BASE + '/').join('assets/');
+/* A viewable copy of exactly the same block, as a whole HTML page, so it
+   can be opened on GitHub Pages. This is the reference: if the live
+   WordPress page does not look like this, the difference is on the
+   WordPress side - a stale cache, a partial paste, or a theme rule - and
+   not in the block. Nothing here styles the block; the wrapper only
+   supplies a page for it to sit in. */
 const preview = `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -416,7 +409,7 @@ const preview = `<!DOCTYPE html>
 <style>html,body{margin:0;padding:0}</style>
 </head>
 <body>
-${previewBody}
+${out}
 </body>
 </html>
 `;
